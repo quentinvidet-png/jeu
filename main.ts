@@ -42,7 +42,7 @@ basic.forever(function on_forever() {
         x = pins.analogReadPin(AnalogPin.P1)
         y = pins.analogReadPin(AnalogPin.P2)
         if (x < 300) {
-            joueur.change(LedSpriteProperty.X, -1)
+            joueur.change(LedSpriteProperty.X, 1)
         }
         
         if (x > 700) {
@@ -53,8 +53,10 @@ basic.forever(function on_forever() {
             joueur.change(LedSpriteProperty.Y, -1)
         }
         
+        // changement de nombre 1 au lieu de -1
         if (y > 700) {
-            joueur.change(LedSpriteProperty.Y, 1)
+            // changement de nombre
+            joueur.change(LedSpriteProperty.Y, -11)
         }
         
         if (joueur.isTouching(cible)) {

@@ -38,13 +38,13 @@ def on_forever():
         x = pins.analog_read_pin(AnalogPin.P1)
         y = pins.analog_read_pin(AnalogPin.P2)
         if x < 300:
-            joueur.change(LedSpriteProperty.X, -1)
+            joueur.change(LedSpriteProperty.X, 1)
         if x > 700:
             joueur.change(LedSpriteProperty.X, 1)
         if y < 300:
-            joueur.change(LedSpriteProperty.Y, -1)
-        if y > 700:
-            joueur.change(LedSpriteProperty.Y, 1)
+            joueur.change(LedSpriteProperty.Y, -1) #changement de nombre 1 au lieu de -1
+        if y > 700: #changement de nombre
+            joueur.change(LedSpriteProperty.Y, -11)
         if joueur.is_touching(cible):
             score += 1
             cible.set(LedSpriteProperty.X, randint(0, 4))
